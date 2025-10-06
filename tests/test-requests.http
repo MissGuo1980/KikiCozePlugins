@@ -1,0 +1,46 @@
+### 测试根路径
+GET http://127.0.0.1:5000/
+
+### 测试健康检查
+GET http://127.0.0.1:5000/health
+
+### 测试插件信息
+GET http://127.0.0.1:5000/plugin/info
+
+### 测试直接天气查询
+POST http://127.0.0.1:5000/weather/query
+Content-Type: application/json
+
+{
+  "city": "北京"
+}
+
+### 测试 Coze webhook - 天气插件
+POST http://127.0.0.1:5000/coze/webhook
+Content-Type: application/json
+X-Coze-Signature: test-signature
+
+{
+  "plugin": "weather",
+  "user_id": "test_user_123",
+  "data": {
+    "city": "上海"
+  }
+}
+
+### 测试 Coze webhook - 未知插件
+POST http://127.0.0.1:5000/coze/webhook
+Content-Type: application/json
+X-Coze-Signature: test-signature
+
+{
+  "plugin": "unknown",
+  "user_id": "test_user_123",
+  "data": {}
+}
+
+### 测试缺少城市参数
+POST http://127.0.0.1:5000/weather/query
+Content-Type: application/json
+
+{}
